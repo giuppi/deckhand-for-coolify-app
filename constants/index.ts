@@ -43,7 +43,7 @@ export const STORAGE_KEYS = {
   LEGACY_API_TOKEN: "coolify_api_token",
 } as const;
 
-export const GITHUB_REPO_URL = "https://github.com/ontech7/coolify-manager-app";
+export const GITHUB_REPO_URL = "https://github.com/ontech7/deckhand-for-coolify-app";
 
 /**
  * Coolify version that switched state-changing API actions (start/stop/restart/

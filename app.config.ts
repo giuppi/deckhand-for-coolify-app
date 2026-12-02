@@ -4,10 +4,10 @@ const IS_DEV = process.env.APP_VARIANT === "development";
 
 const config = ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: IS_DEV ? "Coolify Manager (Dev)" : "Coolify Manager",
+  name: IS_DEV ? "Deckhand (Dev)" : "Deckhand",
   slug: "coolifyManager",
   version: "1.5.0",
-  githubUrl: "https://github.com/ontech7/coolify-manager-app",
+  githubUrl: "https://github.com/ontech7/deckhand-for-coolify-app",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: IS_DEV ? "coolifymanager-dev" : "coolifymanager",
@@ -51,7 +51,7 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
       "expo-splash-screen",
       {
         image: "./assets/images/adaptive-icon.png",
-        imageWidth: 240,
+        imageWidth: 290,
         backgroundColor: "#16213E",
       },
     ],
