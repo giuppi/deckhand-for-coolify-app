@@ -6,7 +6,7 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: IS_DEV ? "Deckhand (Dev)" : "Deckhand",
   slug: "coolifyManager",
-  version: "1.5.0",
+  version: "1.6.0",
   githubUrl: "https://github.com/ontech7/deckhand-for-coolify-app",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
