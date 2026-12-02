@@ -553,7 +553,9 @@ export default function SettingsScreen() {
                   size={20}
                   color={colors.text.muted}
                 />
-                <Text style={styles.linkRowText}>Disclaimer</Text>
+                <Text style={styles.linkRowText}>
+                  Disclaimer · Not affiliated with Coolify
+                </Text>
               </View>
             </Pressable>
           </View>
@@ -789,8 +791,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
+    flexShrink: 1,
   },
   linkRowText: {
+    flexShrink: 1,
     fontSize: 14,
     fontWeight: "500",
     color: colors.text.primary,

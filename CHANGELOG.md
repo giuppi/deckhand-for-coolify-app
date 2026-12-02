@@ -1,3 +1,24 @@
+## v1.6.0
+
+### Features
+- Renamed from Coolify Manager to Deckhand for Coolify, at the Coolify team's request, so the app is not mistaken for an official Coolify product
+- New app icon: dark tile with a soft glow behind the purple C (adaptive icon, legacy icon, favicon and splash)
+- The disclaimer names the app and its former name, its first heading reads "Uses the Coolify API", and the Settings row reads "Disclaimer · Not affiliated with Coolify"
+
+### Fixes
+- Redis connection URLs without a username no longer show the password in clear
+- Degraded resources show as unhealthy instead of healthy
+- Stop and Restart are offered for degraded, starting and restarting resources, so a container in a crash loop can be stopped
+- A start stays pending until the resource reports running
+
+### Misc
+- GitHub links point to `ontech7/deckhand-for-coolify-app`; README, privacy policy and CLAUDE.md use the new name
+- The package id, schemes, EAS slug and storage keys keep the old name, so existing installs update in place and keep their saved instances
+
+### Notes
+- Requires a new native build (EAS): the app name and icon are native, so this release cannot be delivered as an OTA update
+- The store listing (name, descriptions, graphics) is updated in the Play Console
+
 ## v1.5.0
 
 ### Features

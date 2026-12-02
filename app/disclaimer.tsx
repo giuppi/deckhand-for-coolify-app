@@ -61,23 +61,23 @@ export default function DisclaimerScreen() {
           { paddingBottom: insets.bottom + spacing["3xl"] },
         ]}
       >
-        <Section icon="api" title="Official Coolify API">
+        <Section icon="api" title="Uses the Coolify API">
           This app communicates with your servers exclusively through the
           official Coolify API. Your credentials stay on your device and are
           sent only to the instances you configure.
         </Section>
 
         <Section icon="info-outline" title="Not a replacement for Coolify">
-          Coolify Manager is not a replacement for Coolify. It&apos;s a
+          Deckhand is not a replacement for Coolify. It&apos;s a
           lightweight companion built to perform a handful of common operations
           quickly from your phone. For full management and configuration, use
           the official Coolify dashboard.
         </Section>
 
         <Section icon="groups" title="A community project">
-          This app is a community initiative created by ontech7. It is not
-          affiliated with, endorsed by, or maintained by the official Coolify
-          team.
+          Deckhand for Coolify (formerly Coolify Manager) is an independent
+          community project created by ontech7. It is not affiliated with,
+          endorsed by, or maintained by the official Coolify team.
         </Section>
 
         <Text

@@ -1,4 +1,4 @@
-# Coolify Manager App
+# Deckhand for Coolify (app)
 
 React Native app (Expo) to manage Coolify instances from a phone: applications, databases, services, servers and deployments, through the official Coolify REST API.
 
@@ -58,6 +58,7 @@ When unsure how to write something, open the reference file for that folder and 
 
 ## Gotchas
 
+- **Old name in identifiers**: the app was renamed from "Coolify Manager" to "Deckhand for Coolify" at Coolify's request. The package id (`com.ontech7.coolifyManager`), scheme (`coolifymanager`), EAS slug and storage keys keep the old name on purpose: changing them would publish a new Play Store app or lose users' saved instances. Only user-facing text uses the new name, and it must never read as an official Coolify product.
 - **Navigation imports**: import from `expo-router` (or `expo-router/js-tabs` for bottom-tab types and `useBottomTabBarHeight`). Since SDK 56, `@react-navigation/*` packages are not dependencies and must not be imported directly.
 - **Reanimated**: write shared values with `.set(...)`, not `.value =`. React Compiler is enabled and the `react-hooks/immutability` lint rule rejects mutation. Reading `.value` inside worklets (`useAnimatedStyle`) is fine.
 - **Icons**: `import { MaterialIcons, type MaterialIconsIconName } from "@react-native-vector-icons/material-icons"`. `@expo/vector-icons` is deprecated and removed.

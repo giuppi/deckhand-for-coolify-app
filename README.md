@@ -1,21 +1,25 @@
 <p align="center">
-  <img src="assets/images/icon.png" alt="Coolify Manager Logo" width="96" height="96">
+  <img src="assets/images/icon.png" alt="Deckhand for Coolify logo" width="96" height="96">
 </p>
 
-<h1 align="center">Coolify Manager App</h1>
+<h1 align="center">Deckhand for Coolify</h1>
 
 <p align="center">
 A React Native (Expo SDK) app to manage your <a href="https://coolify.io/">Coolify</a> instances directly from your phone.
 </p>
 
 <p align="center">
+<sub>Formerly <b>Coolify Manager</b>. An independent community project, not affiliated with, endorsed by, or maintained by the Coolify team.</sub>
+</p>
+
+<p align="center">
    <img src="https://img.shields.io/badge/Expo-57.0-000020?logo=expo&logoColor=white" alt="Expo">
-   <img src="https://img.shields.io/badge/v-1.5.0-blue" alt="App Version">
+   <img src="https://img.shields.io/badge/v-1.6.0-blue" alt="App Version">
    <img src="https://img.shields.io/badge/License-MIT-61dafb" alt="License">
 </p>
 
 <p align="center">
-  <img width="600" alt="Coolify Manager Screenshot" src="https://github.com/user-attachments/assets/006ba73e-6086-4015-bc30-99441397ab3f" />
+  <img width="600" alt="Deckhand for Coolify screenshot" src="https://github.com/user-attachments/assets/006ba73e-6086-4015-bc30-99441397ab3f" />
 </p>
 
 ## Highlights
@@ -29,8 +33,8 @@ A React Native (Expo SDK) app to manage your <a href="https://coolify.io/">Cooli
 ## Quick Start
 
 ```bash
-git clone https://github.com/ontech7/coolify-manager-app.git
-cd coolify-manager-app
+git clone https://github.com/ontech7/deckhand-for-coolify-app.git
+cd deckhand-for-coolify-app
 yarn install
 yarn start
 ```
