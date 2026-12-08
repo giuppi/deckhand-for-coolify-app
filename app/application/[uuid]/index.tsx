@@ -12,7 +12,14 @@ import { formatDateTime } from "@/utils/date";
 import { getApplicationStatus } from "@/utils/status";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import {
+  Alert,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ApplicationDetailsModal() {
@@ -97,7 +104,9 @@ export default function ApplicationDetailsModal() {
 
   const handleOpenUrl = useCallback((url: string) => {
     const normalized = url.startsWith("http") ? url : `https://${url}`;
-    Linking.openURL(normalized);
+    Linking.openURL(normalized).catch(() => {
+      Alert.alert("Error", `Could not open ${normalized}`);
+    });
   }, []);
 
   if (isLoading) {

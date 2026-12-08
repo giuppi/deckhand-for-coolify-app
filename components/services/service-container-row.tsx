@@ -101,7 +101,10 @@ export function ServiceContainerRow({
   }, [container, onViewLogs]);
 
   const handleOpenUrl = useCallback((url: string) => {
-    Linking.openURL(url.startsWith("http") ? url : `https://${url}`);
+    const normalized = url.startsWith("http") ? url : `https://${url}`;
+    Linking.openURL(normalized).catch(() => {
+      Alert.alert("Error", `Could not open ${normalized}`);
+    });
   }, []);
 
   return (

@@ -155,7 +155,9 @@ export function ResourceActions({
       const url = firstUrl.startsWith("http")
         ? firstUrl
         : `https://${firstUrl}`;
-      Linking.openURL(url);
+      Linking.openURL(url).catch(() => {
+        Alert.alert("Error", `Could not open ${url}`);
+      });
     }
   }, [resource.fqdn]);
 
