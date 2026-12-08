@@ -2,6 +2,10 @@ import { ConfigContext, ExpoConfig } from "expo/config";
 
 const IS_DEV = process.env.APP_VARIANT === "development";
 
+const devPlugins: NonNullable<ExpoConfig["plugins"]> = IS_DEV
+  ? [["expo-dev-client", { launchMode: "most-recent" }]]
+  : [];
+
 const config = ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: IS_DEV ? "Deckhand (Dev)" : "Deckhand",
@@ -55,12 +59,7 @@ const config = ({ config }: ConfigContext): ExpoConfig => ({
         backgroundColor: "#16213E",
       },
     ],
-    [
-      "expo-dev-client",
-      {
-        launchMode: "most-recent",
-      },
-    ],
+    ...devPlugins,
   ],
   experiments: {
     typedRoutes: true,
