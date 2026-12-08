@@ -110,6 +110,15 @@ export class CoolifyAPI {
     const controller = new AbortController();
     let timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
 
+    const onCallerAbort = () => controller.abort();
+    if (options.signal) {
+      if (options.signal.aborted) {
+        clearTimeout(timeoutId);
+        throw new Error("Request aborted");
+      }
+      options.signal.addEventListener("abort", onCallerAbort);
+    }
+
     try {
       const response = await fetch(url, {
         ...options,
@@ -139,6 +148,10 @@ export class CoolifyAPI {
         throw new HttpError(message || status, response.status);
       }
 
+      if (response.status === 204) {
+        return undefined as T;
+      }
+
       try {
         return JSON.parse(body) as T;
       } catch {
@@ -149,6 +162,9 @@ export class CoolifyAPI {
         );
       }
     } catch (error) {
+      if (options.signal?.aborted) {
+        throw new Error("Request aborted");
+      }
       // expo/fetch rejects an aborted request with a generic FetchError,
       // not an AbortError, so check the signal instead.
       if (controller.signal.aborted) {
@@ -168,6 +184,9 @@ export class CoolifyAPI {
       throw error;
     } finally {
       clearTimeout(timeoutId);
+      if (options.signal) {
+        options.signal.removeEventListener("abort", onCallerAbort);
+      }
     }
   }
 
