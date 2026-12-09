@@ -17,7 +17,7 @@ import { getResourceStatus } from "@/utils/status";
 import { maskUrlPassword } from "@/utils/string";
 import { MaterialIcons } from "@react-native-vector-icons/material-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -39,11 +39,13 @@ export default function DatabaseDetailsModal() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [runningBackup, setRunningBackup] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
 
   const fetchDatabase = useCallback(
     async (showRefreshing = false) => {
       if (!uuid || !api) return;
 
+      const requestId = ++requestIdRef.current;
       if (showRefreshing) setIsRefreshing(true);
       else setIsLoading(true);
       setError(null);
@@ -58,6 +60,8 @@ export default function DatabaseDetailsModal() {
           api.getDatabase(uuid),
           isLegacy ? Promise.resolve([]) : api.getDatabaseBackups(uuid),
         ]);
+
+        if (requestId !== requestIdRef.current) return;
 
         if (db.status === "fulfilled") setDatabase(db.value);
         else throw db.reason;
@@ -74,10 +78,13 @@ export default function DatabaseDetailsModal() {
           );
         }
       } catch (err) {
+        if (requestId !== requestIdRef.current) return;
         setError(err instanceof Error ? err.message : "Failed to load database");
       } finally {
-        setIsLoading(false);
-        setIsRefreshing(false);
+        if (requestId === requestIdRef.current) {
+          setIsLoading(false);
+          setIsRefreshing(false);
+        }
       }
     },
     [uuid, api, isConfigured, isLegacy],

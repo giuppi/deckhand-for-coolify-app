@@ -3,7 +3,7 @@ import { triggerHaptic } from "@/lib/haptics";
 import { colors, radius, spacing } from "@/theme";
 import { MaterialIcons } from "@react-native-vector-icons/material-icons";
 import * as Clipboard from "expo-clipboard";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 export interface DetailRowProps {
@@ -30,6 +30,12 @@ export function DetailRow({
 }: DetailRowProps) {
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    };
+  }, []);
 
   const handleCopy = useCallback(async () => {
     if (!value) return;

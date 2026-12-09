@@ -15,7 +15,7 @@ import type { ServerResource, ServerResponse } from "@/types/api";
 import { getResourceStatus } from "@/utils/status";
 import { MaterialIcons } from "@react-native-vector-icons/material-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -39,10 +39,12 @@ export default function ServerDetailsModal() {
   const [isValidating, setIsValidating] = useState(false);
   const [runningAction, setRunningAction] = useState<ServerAction | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
 
   const fetchServer = useCallback(async () => {
     if (!uuid || !api) return;
 
+    const requestId = ++requestIdRef.current;
     setIsLoading(true);
     setError(null);
 
@@ -57,14 +59,19 @@ export default function ServerDetailsModal() {
         api.getServerResources(uuid),
       ]);
 
+      if (requestId !== requestIdRef.current) return;
+
       if (srv.status === "fulfilled") setServer(srv.value);
       else throw srv.reason;
 
       setResources(res.status === "fulfilled" ? res.value : []);
     } catch (err) {
+      if (requestId !== requestIdRef.current) return;
       setError(err instanceof Error ? err.message : "Failed to load server");
     } finally {
-      setIsLoading(false);
+      if (requestId === requestIdRef.current) {
+        setIsLoading(false);
+      }
     }
   }, [uuid, api, isConfigured]);
 

@@ -11,7 +11,7 @@ import type { ApplicationResponse } from "@/types/api";
 import { formatDateTime } from "@/utils/date";
 import { getApplicationStatus } from "@/utils/status";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -29,10 +29,12 @@ export default function ApplicationDetailsModal() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
 
   const fetchApplication = useCallback(async () => {
     if (!uuid || !api) return;
 
+    const requestId = ++requestIdRef.current;
     setIsLoading(true);
     setError(null);
 
@@ -43,13 +45,16 @@ export default function ApplicationDetailsModal() {
       }
 
       const app = await api.getApplication(uuid);
-      setApplication(app);
+      if (requestId === requestIdRef.current) setApplication(app);
     } catch (err) {
+      if (requestId !== requestIdRef.current) return;
       setError(
         err instanceof Error ? err.message : "Failed to load application",
       );
     } finally {
-      setIsLoading(false);
+      if (requestId === requestIdRef.current) {
+        setIsLoading(false);
+      }
     }
   }, [uuid, api, isConfigured]);
 
