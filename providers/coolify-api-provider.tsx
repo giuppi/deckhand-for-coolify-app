@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -28,11 +29,14 @@ export function CoolifyApiProvider({ children }: { children: ReactNode }) {
   const [activeInstance, setActiveInstance] = useState<CoolifyInstance | null>(
     null,
   );
+  const initRequestIdRef = useRef(0);
 
   const initialize = useCallback(async () => {
+    const requestId = ++initRequestIdRef.current;
     setIsInitializing(true);
 
     const config = await storage.getConfig();
+    if (requestId !== initRequestIdRef.current) return;
     const active = config.instances.find(
       (i) => i.id === config.activeInstanceId,
     );
